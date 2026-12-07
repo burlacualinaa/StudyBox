@@ -3,14 +3,15 @@ import {
   UserRepository,
   UserData,
 } from "./repositories/UserRepository";
-
-
 import { UserService } from "./services/UserService";
+import { memoryCache } from "./cache/MemoryCache";
+import { logger } from "./logger";
+
 const userRepository = new UserRepository();
 
 // Dependency Injection:
-// transmitem repository-ul catre service
-const userService = new UserService(userRepository);
+// transmitem repository-ul, cache-ul in memorie si logger-ul catre service
+const userService = new UserService(userRepository, memoryCache, logger);
 
 export async function getAllUsers() {
   return userService.getAllUsers();

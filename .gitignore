@@ -43,3 +43,6 @@ next-env.d.ts
 /app/generated/prisma
 # Visual Studio
 .vs/
+
+# Lab 11 generated logs
+/logs
